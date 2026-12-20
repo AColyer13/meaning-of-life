@@ -1,36 +1,38 @@
 # The Meaning of Life
 
-A Next.js site about what, if anything, makes a life meaningful. It reads twenty thinkers on purpose, suffering, and a life worth living, then turns Stoicism, Existentialism, and Daoism into a daily practice.
+A static GitHub Pages reading of this repository’s research wiki. It compiles the real markdown pages and `research/findings.tsv` into `_site/`. It does not pick a winning answer to the question of meaning.
 
-The reading does not pick a winning answer. The practice gives each of those three schools a job: choose the work, move along the grain of the problem, and stay steady when the result is out of your hands.
+The published site is meant to live at [https://acolyer13.github.io/meaning-of-life/](https://acolyer13.github.io/meaning-of-life/). Routing uses `#/...` hashes, and assets use relative `./` paths, so the same build works under that project path.
 
 ## Pages
 
-| Section | Route | What it holds |
+| Section | Hash route | What it holds |
 | --- | --- | --- |
-| Overview | `/overview` | The question, the limit of the site, and a map of the other pages. |
-| Philosophical answers | `/philosophical-answers` | Twenty thinkers, four shared warnings, and five fault lines. |
-| Religious answers | `/religious-answers` | Augustine, Pascal, Boethius, the Buddha, Laozi, Zhuangzi, and Confucius. |
-| Scientific and secular answers | `/scientific-and-secular-answers` | Frankl's will to meaning, Cook Ding, and flow set beside wu wei. |
-| Practice | `/practice` | A five-scenario lean diagnostic, blind-spot habits, a wall checklist, a 90-second reset, and a five-minute morning and evening ritual. |
-| Personal reflection | `/personal-reflection` | A first-person working note: Stoic and Existentialist drive, with Daoism as the thin edge. |
-| Sources | `/sources` | Primary texts, grouped by the page they support. |
+| Overview | `#/` | The locked brief questions, wiki counts, and a map of the sections the research files support. |
+| Religious answers | `#/religious` | Ecclesiastes (KJV), Tolstoy’s *Confession*, Gallup on religion and purpose, and Pew’s religion figures. |
+| Philosophical answers | `#/philosophical` | Camus, Nagel, Wolf, the absurd as two primary texts, and the 2020 PhilPapers Survey. |
+| Scientific and secular answers | `#/scientific` | Frankl, the Meaning in Life Questionnaire, happiness and meaning, health and mortality estimates, and Pew and Gallup. |
+| Wiki | `#/wiki` | Nineteen sources, fourteen entities, seven concepts, three syntheses, the catalog, and the log. |
+| Findings | `#/findings` | Every row of `research/findings.tsv`, with status, question, and tier filters. |
+| Brief | `#/brief` | `research/research-brief.md`. |
+| Search | `#/search` | Client-side full-text search across pages and ledger claims. |
 
-The diagnostic stores its result in the browser and shows it again on the personal reflection page. Nothing is sent to a server.
+The repository’s earlier page list also named Practice and Personal reflection. Those pages are omitted because the research files contain no diagnostic, ritual, or first-person working note.
 
-## Run locally
+## Build locally
 
-Requires Node.js 20.9 or newer.
+Requires Node.js with no npm packages.
 
 ```bash
-npm install
-npm run dev
+node scripts/build.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+That writes `_site/`, including `_site/index.html` and `_site/.nojekyll`. Open `_site/index.html` in a browser, or serve the folder:
 
-Other scripts:
+```bash
+python3 -m http.server --directory _site 8080
+```
 
-- `npm run build` — production build
-- `npm run start` — serve the production build
-- `npm run lint` — ESLint
+## GitHub Pages
+
+`.github/workflows/pages.yml` builds on every pull request and deploys from `main` (and from a manual run). Pull request checks compile the site without uploading a Pages artifact, so they can pass before Pages is enabled.
