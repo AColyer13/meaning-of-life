@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Meaning of Life</title>
+<meta name="description" content="A static reading of the Meaning of Life research wiki: primary texts, surveys, and the findings ledger.">
+<meta name="theme-color" content="#5b1832">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235b1832'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%23d8b45c'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="#/">The Meaning of Life</a>
+  <div class="top-tools">
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">Dark</button>
+  </div>
+  <nav id="nav" aria-label="Main">
+    <a href="#/" data-v="overview">Overview</a>
+    <a href="#/religious" data-v="religious">Religious</a>
+    <a href="#/philosophical" data-v="philosophical">Philosophical</a>
+    <a href="#/scientific" data-v="scientific">Scientific</a>
+    <a href="#/wiki" data-v="wiki">Wiki</a>
+    <a href="#/findings" data-v="findings">Findings</a>
+    <a href="#/search" data-v="search">Search</a>
+    <a href="#/brief" data-v="brief">Brief</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <p class="band boot">Loading the research wiki…</p>
+  <noscript><p class="band boot">This site needs JavaScript to open wiki pages, search, and the findings ledger. The compiled data file is <a href="./data.js">data.js</a>.</p></noscript>
+</main>
+<footer class="band foot">
+  <div class="wrap">
+    <p>Compiled from the research wiki and <code>findings.tsv</code>. Local raw sources are missing; remote links on the source pages are not local files. The reading does not pick a winning answer. Built 2026-12-20.</p>
+  </div>
+</footer>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
